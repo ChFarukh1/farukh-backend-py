@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farukh — Python & FastAPI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #fafaf8;
+    --surface: #f4f3ef;
+    --border:  #e5e3dc;
+    --text:    #1a1916;
+    --muted:   #8a8779;
+    --faint:   #eeede8;
+    --python:  #3776ab;
+    --python-light: #e8f1f8;
+    --accent:  #d4602a;
+    --accent-light: #fdf0ea;
+    --green:   #2d6a4f;
+    --green-light: #e8f4ef;
+    --serif:   'Fraunces', Georgia, serif;
+    --sans:    'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250, 250, 248, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    text-decoration: none;
+    background: var(--python);
+    padding: 8px 20px;
+    border-radius: 6px;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 140px 48px 96px;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .available-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-light);
+    border: 1px solid #b7dbc9;
+    border-radius: 100px;
+    padding: 5px 14px 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green);
+    margin-bottom: 28px;
+  }
+
+  .available-pill::before {
+    content: '';
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse-green 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-green {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 4.5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--python);
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: #5a5849;
+    line-height: 1.85;
+    margin-bottom: 36px;
+  }
+
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--bg);
+  }
+
+  .pill.blue { background: var(--python-light); border-color: #c0d9ee; color: var(--python); }
+  .pill.orange { background: var(--accent-light); border-color: #f0c4ae; color: var(--accent); }
+  .pill.green { background: var(--green-light); border-color: #b7dbc9; color: var(--green); }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-filled {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--python);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-filled:hover { opacity: 0.85; }
+
+  .btn-outline {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 28px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--muted); }
+
+  /* Hero aside - code snippet */
+  .hero-code {
+    background: var(--text);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(26,25,22,0.12);
+  }
+
+  .code-header {
+    background: #2a2925;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .code-filename {
+    font-family: monospace;
+    font-size: 12px;
+    color: #8a8779;
+    margin-left: 6px;
+  }
+
+  .code-body {
+    padding: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  .code-body .kw  { color: #c792ea; }
+  .code-body .fn  { color: #82aaff; }
+  .code-body .st  { color: #c3e88d; }
+  .code-body .cm  { color: #546e7a; font-style: italic; }
+  .code-body .nb  { color: #ffcb6b; }
+  .code-body .nt  { color: #f07178; }
+  .code-body .pl  { color: #89ddff; }
+  .code-body .tx  { color: #d0cec6; }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--text);
+    padding: 0 48px;
+  }
+
+  .stats-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat-item {
+    padding: 36px 24px;
+    border-right: 1px solid #2a2925;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-number span { color: var(--accent); font-style: italic; }
+
+  .stat-desc {
+    font-size: 12px;
+    color: #8a8779;
+  }
+
+  /* ── SECTIONS ── */
+  .section-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 96px 48px;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--python);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 52px;
+  }
+
+  h2 em { font-style: italic; color: var(--python); }
+
+  /* ── PROJECTS ── */
+  .project-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .pf-left {
+    padding: 44px;
+    border-right: 1px solid var(--border);
+  }
+
+  .pf-right {
+    padding: 44px;
+    background: var(--faint);
+  }
+
+  .proj-num {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+
+  .proj-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+
+  .proj-desc {
+    font-size: 14px;
+    color: #5a5849;
+    line-height: 1.8;
+    margin-bottom: 22px;
+  }
+
+  .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .proj-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--muted);
+  }
+
+  .proj-tag.hl { background: var(--python-light); border-color: #c0d9ee; color: var(--python); }
+
+  .proj-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--python);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .proj-link:hover { text-decoration: underline; }
+
+  .outcome-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .outcome-item {
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .outcome-val {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--python);
+    line-height: 1;
+    min-width: 60px;
+    font-style: italic;
+  }
+
+  .outcome-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .proj-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .proj-card:hover {
+    border-color: #c0d9ee;
+    box-shadow: 0 4px 20px rgba(55, 118, 171, 0.06);
+  }
+
+  /* ── SKILLS ── */
+  .skills-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .skills-intro {
+    position: sticky;
+    top: 80px;
+  }
+
+  .skills-intro p {
+    font-size: 14px;
+    color: #5a5849;
+    line-height: 1.8;
+    margin-top: 16px;
+  }
+
+  .skills-groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .skill-group {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .skill-group-header {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--python);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-chip {
+    font-size: 12px;
+    padding: 4px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: #5a5849;
+  }
+
+  /* ── EXPERIENCE ── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 48px;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -32px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--python);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--border);
+  }
+
+  .tl-period {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .tl-role {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .tl-company {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .tl-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .tl-bullets li {
+    font-size: 14px;
+    color: #5a5849;
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .tl-bullets li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--python);
+    font-size: 18px;
+    top: -1px;
+  }
+
+  .tl-bullets strong { color: var(--text); font-weight: 500; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--text);
+    padding: 96px 48px;
+  }
+
+  .contact-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    color: #8a8779;
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+  }
+
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+
+  .contact-heading em { font-style: italic; color: #b4cde0; }
+
+  .contact-body {
+    font-size: 14px;
+    color: #8a8779;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: #2a2925;
+    border-radius: 8px;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #8a8779;
+    letter-spacing: 0.08em;
+    min-width: 72px;
+  }
+
+  .contact-value {
+    font-size: 13px;
+    color: #d0cec6;
+  }
+
+  .contact-value a { color: #d0cec6; text-decoration: none; }
+  .contact-value a:hover { color: #fff; }
+
+  footer {
+    background: var(--text);
+    border-top: 1px solid #2a2925;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: #8a8779;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in { animation: fadeIn 0.8s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
+    .hero-code { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .section-wrap { padding: 64px 24px; }
+    .project-featured { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .skills-groups { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    footer { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Farukh</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire me →</a>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div>
+      <div class="available-pill fade-in delay-1">Available for remote · PKT (UTC+5)</div>
+      <h1 class="fade-in delay-2">Python &<br><em>FastAPI</em><br>Engineer</h1>
+      <p class="hero-sub fade-in delay-2">Building async APIs that think</p>
+      <p class="hero-desc fade-in delay-3">
+        I design and ship Python-first backends — FastAPI microservices, LLM-powered endpoints,
+        Celery background pipelines, and RAG systems built with clean architecture and
+        Pydantic-validated contracts. Production systems handling 300+ concurrent users
+        at sub-180ms p95 latency.
+      </p>
+      <div class="stack-pills fade-in delay-3">
+        <span class="pill blue">Python</span>
+        <span class="pill blue">FastAPI</span>
+        <span class="pill blue">SQLAlchemy</span>
+        <span class="pill blue">Pydantic v2</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">Celery</span>
+        <span class="pill">Redis</span>
+        <span class="pill orange">OpenAI API</span>
+        <span class="pill orange">LangChain</span>
+        <span class="pill green">Docker</span>
+        <span class="pill green">AWS ECS</span>
+      </div>
+      <div class="hero-actions fade-in delay-4">
+        <a href="#projects" class="btn-filled">View projects</a>
+        <a href="#contact" class="btn-outline">Get in touch</a>
+      </div>
+    </div>
+
+    <!-- Code snippet -->
+    <div class="hero-code fade-in delay-4">
+      <div class="code-header">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <div class="code-filename">llm_endpoint.py</div>
+      </div>
+      <div class="code-body">
+<span class="kw">from</span> <span class="tx">fastapi</span> <span class="kw">import</span> <span class="tx">FastAPI, Depends</span><br>
+<span class="kw">from</span> <span class="tx">pydantic</span> <span class="kw">import</span> <span class="tx">BaseModel</span><br>
+<span class="kw">from</span> <span class="tx">langchain.chains</span> <span class="kw">import</span> <span class="tx">RetrievalQA</span><br>
+<br>
+<span class="kw">class</span> <span class="nb">QueryRequest</span><span class="pl">(</span><span class="tx">BaseModel</span><span class="pl">)</span><span class="pl">:</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tx">query</span><span class="pl">:</span> <span class="nb">str</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tx">tenant_id</span><span class="pl">:</span> <span class="nb">str</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tx">max_tokens</span><span class="pl">:</span> <span class="nb">int</span> <span class="pl">=</span> <span class="nt">1000</span><br>
+<br>
+<span class="pl">@</span><span class="fn">app.post</span><span class="pl">(</span><span class="st">"/v1/query"</span><span class="pl">)</span><br>
+<span class="kw">async def</span> <span class="fn">rag_query</span><span class="pl">(</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tx">req</span><span class="pl">:</span> <span class="nb">QueryRequest</span><span class="pl">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tx">chain</span><span class="pl">:</span> <span class="nb">RetrievalQA</span> <span class="pl">=</span> <span class="fn">Depends</span><span class="pl">(</span><span class="fn">get_chain</span><span class="pl">)</span><br>
+<span class="pl">)</span><span class="pl">:</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># enforce per-tenant token budget</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">await</span> <span class="fn">enforce_quota</span><span class="pl">(</span><span class="tx">req.tenant_id</span><span class="pl">)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tx">result</span> <span class="pl">=</span> <span class="kw">await</span> <span class="fn">chain.arun</span><span class="pl">(</span><span class="tx">req.query</span><span class="pl">)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="pl">{</span><span class="st">"answer"</span><span class="pl">:</span> <span class="tx">result</span><span class="pl">}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-number"><span>300+</span></div><div class="stat-desc">Concurrent users served</div></div>
+    <div class="stat-item"><div class="stat-number"><span>&lt;180ms</span></div><div class="stat-desc">p95 API latency</div></div>
+    <div class="stat-item"><div class="stat-number"><span>2K+</span></div><div class="stat-desc">AI tasks/day processed</div></div>
+    <div class="stat-item"><div class="stat-number"><span>99.7%</span></div><div class="stat-desc">Production uptime</div></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-eyebrow">SELECTED WORK</div>
+    <h2>Things I've <em>built</em></h2>
+
+    <div class="project-featured">
+      <div class="pf-left">
+        <div class="proj-num">01 / FEATURED</div>
+        <div class="proj-title">FastAPI LLM Gateway — Multi-Tenant AI API</div>
+        <p class="proj-desc">
+          Multi-tenant LLM gateway in FastAPI routing requests to OpenAI or Anthropic based on tenant
+          configuration. Streaming responses via Server-Sent Events, per-tenant token budgets, and usage
+          logging to PostgreSQL for billing. LangChain RAG pipeline backed by Pinecone for contextual completions.
+        </p>
+        <div class="proj-stack">
+          <span class="proj-tag hl">Python</span>
+          <span class="proj-tag hl">FastAPI</span>
+          <span class="proj-tag hl">LangChain</span>
+          <span class="proj-tag hl">Pydantic v2</span>
+          <span class="proj-tag">OpenAI API</span>
+          <span class="proj-tag">Pinecone</span>
+          <span class="proj-tag">PostgreSQL</span>
+          <span class="proj-tag">Redis</span>
+          <span class="proj-tag">AWS ECS</span>
+        </div>
+        <a href="https://github.com/" class="proj-link">View on GitHub ↗</a>
+      </div>
+      <div class="pf-right">
+        <div class="outcome-list">
+          <div class="outcome-item">
+            <div class="outcome-val">300+</div>
+            <div class="outcome-text">Concurrent users — p95 latency consistently under 180ms</div>
+          </div>
+          <div class="outcome-item">
+            <div class="outcome-val">&lt;900ms</div>
+            <div class="outcome-text">Time-to-first-token at production load via SSE streaming</div>
+          </div>
+          <div class="outcome-item">
+            <div class="outcome-val">0</div>
+            <div class="outcome-text">Silent data corruption incidents — Pydantic v2 boundary validation enforced for 6 months</div>
+          </div>
+          <div class="outcome-item">
+            <div class="outcome-val">65%</div>
+            <div class="outcome-text">Repeat-read DB queries eliminated via Redis response cache</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-grid" style="margin-top:16px">
+      <div class="proj-card">
+        <div class="proj-num">02</div>
+        <div class="proj-title">AI Background Task & Document Processing</div>
+        <p class="proj-desc">Celery + Redis pipeline for AI document ingestion — chunked, embedded via OpenAI, and indexed into Pinecone. 100-page PDF processed in under 25 seconds. GPT-4o weekly report summaries reduced manual overhead by 35%.</p>
+        <div class="proj-stack">
+          <span class="proj-tag hl">Python</span>
+          <span class="proj-tag hl">Celery</span>
+          <span class="proj-tag">OpenAI API</span>
+          <span class="proj-tag">Redis</span>
+          <span class="proj-tag">PostgreSQL</span>
+        </div>
+        <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="padding:12px;background:var(--python-light);border-radius:6px;text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--python);font-style:italic">&lt;25s</div>
+            <div style="font-size:11px;color:var(--muted)">PDF ingestion time</div>
+          </div>
+          <div style="padding:12px;background:var(--accent-light);border-radius:6px;text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--accent);font-style:italic">2K+</div>
+            <div style="font-size:11px;color:var(--muted)">AI tasks/day</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">03</div>
+        <div class="proj-title">Real-Time Data Ingestion & AI Enrichment</div>
+        <p class="proj-desc">High-frequency ingestion microservice consuming GPS events at 500+/min. Async OpenAI classification step flags irregular driver behaviour before PostgreSQL persistence. Pydantic discriminated unions — zero silent data corruption.</p>
+        <div class="proj-stack">
+          <span class="proj-tag hl">FastAPI</span>
+          <span class="proj-tag hl">Pydantic v2</span>
+          <span class="proj-tag">Firebase</span>
+          <span class="proj-tag">OpenAI API</span>
+          <span class="proj-tag">AWS EC2</span>
+        </div>
+        <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="padding:12px;background:var(--green-light);border-radius:6px;text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--green);font-style:italic">99.7%</div>
+            <div style="font-size:11px;color:var(--muted)">Uptime / 6 months</div>
+          </div>
+          <div style="padding:12px;background:var(--python-light);border-radius:6px;text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--python);font-style:italic">&lt;3s</div>
+            <div style="font-size:11px;color:var(--muted)">Anomaly alert latency</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">04</div>
+        <div class="proj-title">Async SaaS Platform API</div>
+        <p class="proj-desc">Fully async FastAPI backend with SQLAlchemy async sessions, Alembic zero-downtime migrations, and Redis caching. Deployed on AWS ECS Fargate. Load-tested to 300+ concurrent users at sub-180ms p95 via Locust.</p>
+        <div class="proj-stack">
+          <span class="proj-tag hl">FastAPI</span>
+          <span class="proj-tag hl">SQLAlchemy (async)</span>
+          <span class="proj-tag hl">Alembic</span>
+          <span class="proj-tag">Redis</span>
+          <span class="proj-tag">AWS ECS</span>
+        </div>
+        <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="padding:12px;background:var(--python-light);border-radius:6px;text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--python);font-style:italic">5</div>
+            <div style="font-size:11px;color:var(--muted)">Zero-downtime migrations</div>
+          </div>
+          <div style="padding:12px;background:var(--green-light);border-radius:6px;text-align:center">
+            <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--green);font-style:italic">99.8%</div>
+            <div style="font-size:11px;color:var(--muted)">Uptime / 4 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-wrap">
+    <div class="skills-layout">
+      <div class="skills-intro">
+        <div class="section-eyebrow">CAPABILITIES</div>
+        <h2>My <em>stack</em></h2>
+        <p>Python-first development with a strong focus on async-native architecture, type-safe contracts via Pydantic, and AI-integrated microservices. Every system I ship comes with clean migrations, test coverage, and observable deployments.</p>
+      </div>
+      <div class="skills-groups">
+        <div class="skill-group">
+          <div class="skill-group-header">PYTHON CORE</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">FastAPI</span>
+            <span class="skill-chip">SQLAlchemy (async)</span>
+            <span class="skill-chip">Alembic</span>
+            <span class="skill-chip">Pydantic v2</span>
+            <span class="skill-chip">Celery</span>
+            <span class="skill-chip">Locust</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-header">AI / ML</div>
+          <div class="skill-chips">
+            <span class="skill-chip">OpenAI API</span>
+            <span class="skill-chip">Anthropic API</span>
+            <span class="skill-chip">LangChain</span>
+            <span class="skill-chip">Pinecone</span>
+            <span class="skill-chip">RAG pipelines</span>
+            <span class="skill-chip">SSE streaming</span>
+            <span class="skill-chip">HuggingFace</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-header">DATA & INFRA</div>
+          <div class="skill-chips">
+            <span class="skill-chip">PostgreSQL</span>
+            <span class="skill-chip">Redis</span>
+            <span class="skill-chip">Firebase</span>
+            <span class="skill-chip">Docker</span>
+            <span class="skill-chip">AWS ECS / Fargate</span>
+            <span class="skill-chip">GCP Cloud Run</span>
+            <span class="skill-chip">GitHub Actions</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-header">API & TOOLING</div>
+          <div class="skill-chips">
+            <span class="skill-chip">REST APIs</span>
+            <span class="skill-chip">JWT / OAuth 2.0</span>
+            <span class="skill-chip">Postman</span>
+            <span class="skill-chip">OpenAPI 3.0</span>
+            <span class="skill-chip">Git</span>
+            <span class="skill-chip">WeasyPrint</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-eyebrow">TRACK RECORD</div>
+    <h2>Work <em>history</em></h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="tl-period">Sept 2023 — Present</div>
+        <div class="tl-role">Backend Engineer (Python)</div>
+        <div class="tl-company">Freelance · Remote · Worldwide clients</div>
+        <ul class="tl-bullets">
+          <li>Delivered production Python backends with FastAPI and SQLAlchemy — including <strong>LLM-serving endpoints, RAG APIs, and embedding pipelines</strong> — for clients across SaaS, logistics, and data-pipeline domains.</li>
+          <li>Built FastAPI LLM microservices wrapping OpenAI and Anthropic APIs with SSE streaming — serving AI features to <strong>300+ concurrent users</strong> at p95 under 180ms.</li>
+          <li>Implemented <strong>Celery + Redis queues</strong> for async AI workloads — 2,000+ AI tasks/day with exactly-once guarantees via idempotency keys.</li>
+          <li>Integrated <strong>Pinecone vector store</strong> with OpenAI Embeddings — sub-100ms retrieval over 150K+ indexed vectors in production.</li>
+          <li>Deployed to <strong>AWS ECS and GCP Cloud Run</strong> via GitHub Actions — cut release cycle by 60%; zero missed deadlines across all engagements.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="tl-period">Sept 2022 — May 2026</div>
+        <div class="tl-role">BSc Software Engineering</div>
+        <div class="tl-company">University of Management and Technology · Lahore, Pakistan</div>
+        <ul class="tl-bullets">
+          <li>Relevant coursework: Data Structures & Algorithms, Database Systems, Computer Networks, Software Engineering Principles.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-eyebrow">READY TO BUILD</div>
+      <div class="contact-heading">Let's ship something <em>fast</em>.</div>
+      <p class="contact-body">
+        Available for full-time remote positions and Python/FastAPI contracts.
+        I respond within 24 hours. PKT (UTC+5) — flexible for US &amp; EU timezone overlap.
+      </p>
+      <a href="mailto:choudharyfarukh020@gmail.com" class="btn-filled">Send email →</a>
+    </div>
+    <div class="contact-items">
+      <div class="contact-row">
+        <div class="contact-label">EMAIL</div>
+        <div class="contact-value"><a href="mailto:choudharyfarukh020@gmail.com">choudharyfarukh020@gmail.com</a></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-label">LINKEDIN</div>
+        <div class="contact-value">linkedin.com/in/choudhary-farukh-0564b6249</div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-label">LOCATION</div>
+        <div class="contact-value">Lahore, Pakistan · PKT (UTC+5)</div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-label">STATUS</div>
+        <div class="contact-value" style="color:#b7dbc9">● Immediately available</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-text">© 2025 Choudhary Muhammad Farukh</div>
+  <div class="footer-text">Built with HTML · Deployed on Vercel</div>
+</footer>
+
+</body>
+</html>
